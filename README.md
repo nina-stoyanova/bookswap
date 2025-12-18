@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# 📚 BookSwap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BookSwap е frontend уеб приложение за **размяна на книги между потребители**, без плащане.  
+Размяната се управлява чрез система от **stars (credits)** – даваш книга → печелиш star, взимаш книга → харчиш star.
 
-Currently, two official plugins are available:
+Проектът е **React-only**, като данните първоначално са **mock-нати локално** в един файл (без реален backend).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Основна идея
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Потребители качват книги (снимки + информация)
+- Други потребители могат да изпращат заявки за книги
+- За всяка книга има **само 1 активна заявка**, останалите са в **опашка**
+- Звездите се обновяват **само при успешна размяна**
+- Няма плащания – само размяна между потребители
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧩 Основни функционалности (MVP)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Mock authentication (login / logout – без реален backend)
+- Каталог с книги (feed, search, filters по град, жанр и др.)
+- Добавяне / редакция / архивиране на книга
+- Заявки за размяна:
+  - 1 active request на книга
+  - останалите заявки са queued
+- Чат между двама потребители за конкретна заявка
+- Потвърждение на размяна:
+  - owner → „предадох“
+  - requester → „получих“
+- Профил:
+  - налични stars
+  - история на размени (ledger)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🔄 Exchange Flow (опростено)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. User A качва книга
+2. User B изпраща заявка
+3. Ако няма активна заявка → става active  
+   Ако има → влиза в queue
+4. Owner приема активната заявка
+5. Двамата комуникират в чат
+6. Owner потвърждава „предадох“
+7. Requester потвърждава „получих“
+8. Размяната става **completed**
+9. Stars се обновяват:
+   - owner → +1
+   - requester → −1
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🛠 Tech Stack (Frontend)
+
+### Core
+
+- **React**
+- **TypeScript**
+- **Vite**
+
+### State Management
+
+- **Zustand** – global UI / client state
+
+### UI
+
+- **shadcn/ui**
+- **Tailwind CSS**
+- **Storybook** (UI development и documentation)
+
+---
+
+## 🧪 Mock Data (без backend)
+
+Приложението работи с **локално mock-нати данни**, дефинирани в **един файл**:
