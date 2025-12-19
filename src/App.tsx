@@ -12,6 +12,8 @@ function App() {
 
       <button onClick={closeRequestModal}>Close Request</button>
 
+      <button>Hi</button>
+
       {isRequestModalOpen && <p>Request modal is open</p>}
     </div>
   );
