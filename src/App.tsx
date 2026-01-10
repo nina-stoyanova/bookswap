@@ -1,22 +1,21 @@
-import { useUIStore } from "./shared/store/useUiStore";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AppLayout from "@/layout/AppLayout";
+import Feed from "@/pages/Feed";
+import ListingDetails from "@/pages/ListingDetails";
+import Profile from "@/pages/Profile";
+import Demo from "@/pages/Demo";
 
-function App() {
-  const { openRequestModal, closeRequestModal, isRequestModalOpen } =
-    useUIStore();
-
+export default function App() {
   return (
-    <div className="p-4 space-x-2">
-      <button onClick={() => openRequestModal("listing_1")}>
-        Open Request
-      </button>
-
-      <button onClick={closeRequestModal}>Close Request</button>
-
-      <button>Hi</button>
-
-      {isRequestModalOpen && <p>Request modal is open</p>}
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<Feed />} />
+          <Route path="/listing/:id" element={<ListingDetails />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/demo" element={<Demo />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
