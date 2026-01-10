@@ -24,7 +24,6 @@ export default function AppLayout() {
           <nav className="flex items-center gap-2">
             <NavButton to="/" label="Feed" />
             <NavButton to="/profile" label="Profile" />
-            <NavButton to="/demo" label="Demo" />
           </nav>
         </div>
       </header>
